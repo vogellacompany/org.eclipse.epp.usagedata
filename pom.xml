@@ -41,6 +41,8 @@
         <gpg.skip>true</gpg.skip>
         <!-- same value as .mvn/maven.config, so the parent published to Maven Central resolves it -->
         <tycho.version>5.0.4</tycho.version>
+        <!-- modules without Java set this to package, see docs/maven-central.md -->
+        <central.placeholder.phase>none</central.placeholder.phase>
         <!-- Maven 3.10 pins outputTimestamp to 1980, which Tycho would take as the build qualifier -->
         <maven.build.timestamp.format>yyyy-MM-dd'T'HH:mm:ss'Z'</maven.build.timestamp.format>
         <project.build.outputTimestamp>${maven.build.timestamp}</project.build.outputTimestamp>
@@ -209,6 +211,36 @@
 								</goals>
 								<configuration>
 									<doclint>none</doclint>
+								</configuration>
+							</execution>
+						</executions>
+					</plugin>
+					<plugin>
+						<!-- placeholder sources and javadoc jars for modules without Java, which Central still requires -->
+						<groupId>org.apache.maven.plugins</groupId>
+						<artifactId>maven-jar-plugin</artifactId>
+						<version>3.4.2</version>
+						<executions>
+							<execution>
+								<id>placeholder-sources</id>
+								<phase>${central.placeholder.phase}</phase>
+								<goals>
+									<goal>jar</goal>
+								</goals>
+								<configuration>
+									<classifier>sources</classifier>
+									<classesDirectory>${maven.multiModuleProjectDirectory}/releng/central-placeholder</classesDirectory>
+								</configuration>
+							</execution>
+							<execution>
+								<id>placeholder-javadoc</id>
+								<phase>${central.placeholder.phase}</phase>
+								<goals>
+									<goal>jar</goal>
+								</goals>
+								<configuration>
+									<classifier>javadoc</classifier>
+									<classesDirectory>${maven.multiModuleProjectDirectory}/releng/central-placeholder</classesDirectory>
 								</configuration>
 							</execution>
 						</executions>
