@@ -22,6 +22,8 @@ Run it in a terminal where `gpg` can ask for the passphrase:
 ~/git/fleet-eclipse/bin/central-release.sh .
 ```
 
+Features and bundles without Java publish placeholder sources and javadoc jars, switched on by `central.placeholder.phase` in their `build.properties` or `pom.xml`.
+
 `--dry-run` builds and signs the deployment and lists it without uploading.
 The real run publishes as soon as Central's validation passes and waits until the release is live; a published version can never be changed or removed.
 
